@@ -1,0 +1,10 @@
+open xampp AND run apach and mysql
+
+
+
+cd C:\music\galaxyproject\fastapi_service
+uvicorn main:app --reload --port 8001
+
+
+cd C:\music\galaxyproject
+python manage.py runserver

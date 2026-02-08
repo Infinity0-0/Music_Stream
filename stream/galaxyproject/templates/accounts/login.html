@@ -1,0 +1,420 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Galaxy Login</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-auth.js"></script>
+  
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      height: 100vh;
+      width: 100vw;
+      background-image: url("{% static 'img/V2.gif' %}");
+      background-size: cover;  /* ✅ Ye object-fit jaisa kaam karega */
+      overflow: hidden;
+      opacity: 0.8;
+      font-family: 'Segoe UI', sans-serif;
+    }
+
+    .stars {
+      width: 100%;
+      height: 100%;
+     
+      position: fixed;
+      z-index: -1;
+    }
+
+    .container-box {
+      width: 800px;
+      margin: auto;
+      margin-top: 5%;
+      padding: 2rem;
+      background: rgba(231, 231, 231, 0.05);
+      border-radius: 32px;
+      border: 3px solid rgb(157, 255, 0);
+      box-shadow: 0 0 30px rgba(0, 243, 255, 0.2);
+    }
+
+    h2 {
+  font-weight: 800;
+  font-size: 2.1rem;
+  text-align: center;
+  display: inline-block;
+
+  background: linear-gradient(
+    90deg,
+    #ff0000,
+    #ff9900,
+    #ffee00,
+    #33cc33,
+    #00ffff,
+    #3366ff,
+    #cc00ff,
+    #ff0000
+  );
+
+  background-size: 300% auto;
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+
+  animation: rainbowFlow 6s linear infinite;
+}
+
+@keyframes rainbowFlow {
+  0% {
+    background-position: 0% 50%;
+  }
+  100% {
+    background-position: 100% 50%;
+  }
+}
+
+
+    .form-control {
+      background: rgba(255, 255, 255, 0.178);
+  border: 1px solid cyan;
+  color: rgb(57, 226, 226);  
+  font-weight: bold;  
+    }
+
+    .form-control:focus {
+      background: rgba(255, 255, 255, 0.308);
+      color: cyan;
+      border-color: cyan;
+      box-shadow: none;
+    }
+
+    .btn-cyan {
+      background-color: cyan;
+      color: rgb(233, 217, 217);
+      font-weight: bold;
+      transition: all 0.3s ease;
+    }
+
+    .btn-cyan:hover {
+      background-color: white;
+      color: cyan;
+    }
+
+    .tab-switch {
+      display: flex;
+      justify-content: center;
+      margin-bottom: 20px;
+    }
+
+    .tab-switch button {
+      background: transparent;
+      border: none;
+      color: cyan;
+      padding: 10px 20px;
+      font-weight: bold;
+    }
+
+    .tab-switch button.active {
+      border-bottom: 2px solid cyan;
+    }
+
+    .hidden {
+      display: none;
+    }
+    .cosmic-popup {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%) scale(0);
+  background: radial-gradient(circle, rgba(0, 255, 255, 0.1), rgba(0, 0, 40, 0.9));
+  border: 2px solid cyan;
+  border-radius: 20px;
+  padding: 2rem 2.5rem;
+  z-index: 9999;
+  box-shadow: 0 0 40px rgba(0, 243, 255, 0.6);
+  text-align: center;
+  color: cyan;
+  animation: none;
+  transition: transform 0.4s ease, opacity 0.3s ease;
+  opacity: 0;
+}
+
+.cosmic-popup.show {
+  transform: translate(-50%, -50%) scale(1);
+  opacity: 1;
+  animation: cosmicPulse 3s infinite ease-in-out;
+}
+
+@keyframes cosmicPulse {
+  0%, 100% {
+    box-shadow: 0 0 20px cyan, 0 0 40px rgba(0, 243, 255, 0.3);
+  }
+  50% {
+    box-shadow: 0 0 40px cyan, 0 0 60px rgba(0, 243, 255, 0.7);
+  }
+}
+
+.cosmic-popup .popup-content h2 {
+  font-size: 1.8rem;
+  margin-bottom: 10px;
+  animation: textGlow 1.5s infinite alternate;
+}
+
+@keyframes textGlow {
+  from {
+    text-shadow: 0 0 10px cyan;
+  }
+  to {
+    text-shadow: 0 0 20px cyan, 0 0 30px cyan;
+  }
+}
+
+::placeholder {
+    color: cyan;
+    opacity: 7;
+  }
+
+  </style>
+</head>
+<body>
+  <div class="stars"></div>
+  <div class="container-box">
+    <h2>๑۞๑,¸¸,ø¤º°`°๑۩ S҉U҉N҉G҉E҉E҉T҉ ๑۩ ,¸¸,ø¤º°`°๑۞๑</h2>
+    <div class="tab-switch">
+      <button id="signinTab" class="active" onclick="showTab('signin')">Sign In</button>
+      <button id="signupTab" onclick="showTab('signup')">Sign Up</button>
+    </div>
+
+    <!-- Sign In -->
+    <div id="signinForm">
+      <input type="email" id="loginEmail" placeholder="Email" class="form-control mb-3" required>
+      <input type="password" id="loginPassword" placeholder="Password" class="form-control mb-3" required>
+      <button class="btn btn-cyan w-100" onclick="loginUser()">Sign In</button>
+      <div class="text-center mt-3">
+<!-- ✅ Google Login Button -->
+<button onclick="googleSignIn()" class="btn btn-outline-light w-100 mb-2 d-flex align-items-center justify-content-center gap-2">
+  <img src="https://img.icons8.com/color/24/google-logo.png" alt="Google" />
+  <span>🔵 Sign in with Google</span>
+</button>
+
+<!-- ✅ Microsoft Login Button -->
+<button onclick="microsoftSignIn()" class="btn btn-outline-light w-100 d-flex align-items-center justify-content-center gap-2">
+  <img src="https://img.icons8.com/color/24/microsoft.png" alt="Microsoft" />
+  <span>🟣 Sign in with Microsoft</span>
+</button>
+</div></div>
+
+    <!-- Sign Up -->
+    <div id="signupForm" class="hidden">
+      <input type="text" id="name" placeholder="Full Name" class="form-control mb-2" required>
+      <input type="date" id="dob" placeholder="DOB" class="form-control mb-2" required>
+      <input type="email" id="signupEmail" placeholder="Email" class="form-control mb-2" required>
+      <input type="password" id="signupPassword" placeholder="Password" class="form-control mb-2" required>
+      <div class="input-group mb-2">
+        <select id="countryCode" class="form-select" style="max-width: 30%;">
+          <option value="+91">+91</option>
+          <option value="+1">+1</option>
+          <option value="+44">+44</option>
+        </select>
+        <input type="text" id="phone" class="form-control" placeholder="Phone (10 digits)">
+      </div>
+      <button class="btn btn-cyan w-100" onclick="nextSignupStep()">Next</button>
+    </div>
+
+    <!-- Display Name (Step 2) -->
+    <div id="displayNameForm" class="hidden">
+      <input type="text" id="displayName" placeholder="Unique Display Name" class="form-control mb-3">
+      <button class="btn btn-cyan w-100" onclick="submitDisplayName()">Submit</button>
+    </div>
+  </div>
+<script>
+  function showTab(tab) {
+    document.getElementById('signinTab').classList.remove('active');
+    document.getElementById('signupTab').classList.remove('active');
+    document.getElementById('signinForm').classList.add('hidden');
+    document.getElementById('signupForm').classList.add('hidden');
+    document.getElementById('displayNameForm').classList.add('hidden');
+  
+    document.getElementById(tab + 'Tab').classList.add('active');
+    document.getElementById(tab + 'Form').classList.remove('hidden');
+  }
+  
+  
+      function nextSignupStep() {
+        document.getElementById('signupForm').classList.add('hidden');
+        document.getElementById('displayNameForm').classList.remove('hidden');
+      }
+  
+   
+    async function loginUser() {
+      const email = document.getElementById("loginEmail").value;
+      const password = document.getElementById("loginPassword").value;
+  
+      const response = await fetch("/login-api/", {
+        method: "POST",
+        body: JSON.stringify({ email, password }),
+        headers: { "Content-Type": "application/json" },
+      });
+  
+      const result = await response.json();
+      if (result.success) {
+        alert("🎉 Successfully entered a blackhole!");
+        window.location.href = "/";
+      } else {
+        alert("❌ Login failed. Please check your credentials.");
+      }
+    }
+  
+    async function submitDisplayName() {
+      const displayName = document.getElementById("displayName").value;
+      const response = await fetch("/set-display-name/", {
+        method: "POST",
+        body: JSON.stringify({ display_name: displayName }),
+        headers: { "Content-Type": "application/json" },
+      });
+  
+      const result = await response.json();
+      if (result.success) {
+        alert("🎉 Successfully entered a blackhole!");
+        window.location.href = "/";
+      } else {
+        alert("❌ This display name is already taken.");
+      }
+    }
+  
+    async function nextSignupStep() {
+      const name = document.getElementById("name").value;
+      const dob = document.getElementById("dob").value;
+      const email = document.getElementById("signupEmail").value;
+      const password = document.getElementById("signupPassword").value;
+      const phone = document.getElementById("phone").value;
+      const countryCode = document.getElementById("countryCode").value;
+  
+      const response = await fetch("/signup/", {
+        method: "POST",
+        body: JSON.stringify({ name, dob, email, password, phone, countryCode }),
+        headers: { "Content-Type": "application/json" },
+      });
+  
+      const result = await response.json();
+      if (result.success) {
+        document.getElementById("signupForm").classList.add("hidden");
+        document.getElementById("displayNameForm").classList.remove("hidden");
+      } else {
+        alert("❌ Signup failed.");
+      }
+    }
+    function showSuccessPopup() {
+    const popup = document.getElementById("successPopup");
+    popup.classList.add("show");
+  
+    // Auto-hide after 3 seconds
+    setTimeout(() => {
+      popup.classList.remove("show");
+      window.location.href = "/";  // Redirect to home after popup
+    }, 3000);
+  }
+  //
+  
+  </script>
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.8.1/firebase-app.js";
+    import {
+      getAuth,
+      GoogleAuthProvider,
+      OAuthProvider,
+      signInWithPopup
+    } from "https://www.gstatic.com/firebasejs/11.8.1/firebase-auth.js";
+  
+    const firebaseConfig = {
+      apiKey: "AIzaSyDlhCvifNJDpPNboIZe2xjCRJ1VPj8fHzc",
+      authDomain: "music-71a8f.firebaseapp.com",
+      projectId: "music-71a8f",
+      storageBucket: "music-71a8f.appspot.com",
+      messagingSenderId: "367084987433",
+      appId: "1:367084987433:web:aef92a672a88a0c868a838"
+    };
+  
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+  
+    // ✅ Google Sign-In
+    window.googleSignIn = async function () {
+  const provider = new GoogleAuthProvider();
+  try {
+    const result = await signInWithPopup(auth, provider);
+    const user = result.user;
+    const idToken = await user.getIdToken();
+
+    const res = await fetch("/api/firebase-login/", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        display_name: user.displayName,
+        email: user.email,
+        photo_url: user.photoURL,
+        firebase_token: idToken,
+      }),
+    });
+  
+
+    if (!res.ok) {
+      const text = await res.text(); // read the raw error
+      throw new Error("Server error: " + text);
+    }
+ 
+  }
+    }
+
+ 
+    // ✅ Microsoft Sign-In
+    window.microsoftSignIn = async function () {
+      try {
+        const provider = new OAuthProvider('microsoft.com');
+        const result = await signInWithPopup(auth, provider);
+        const user = result.user;
+        const idToken = await user.getIdToken();
+  
+        const res = await fetch("/api/firebase-login/", {
+          method: "POST",
+          body: JSON.stringify({
+            display_name: user.displayName,
+            email: user.email,
+            photo_url: user.photoURL,
+            firebase_token: idToken,
+          }),
+          headers: { "Content-Type": "application/json" },
+        });
+  
+        const data = await res.json();
+        console.log("✅ Microsoft Login Response:", data);
+  
+        if (data.success && data.display_name_required) {
+          document.getElementById("signinForm").classList.add("hidden");
+          document.getElementById("signupForm")?.classList.add("hidden");
+          document.getElementById("displayNameForm").classList.remove("hidden");
+        } else if (data.success) {
+          showSuccessPopup();
+        } else {
+          alert("❌ Error: " + data.error);
+        }
+  
+      } catch (error) {
+        alert("❌ Microsoft Sign-in failed: " + error.message);
+      }
+    };
+   
+  </script>
+  
+
+
+
+
+
+
+</body>
+</html>

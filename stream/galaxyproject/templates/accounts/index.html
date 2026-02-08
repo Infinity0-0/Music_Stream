@@ -1,0 +1,1363 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Galaxy SunGeeT </title>
+    
+
+
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <style>
+        :root {
+            --space-black: #0B0B2D;
+            --neon-blue: #00f3ff;
+            --stardust: rgba(224, 219, 219, 0.1);
+        }
+
+        body {
+            background: radial-gradient(circle at center, #000428 0%, #0B0B2D 100%);
+            color: white;
+            min-height: 100vh;
+            overflow-x: hidden;
+            overflow: hidden;
+        }
+
+        /* Cosmic Animation Layer */
+        .cosmic-layer {
+            position: fixed;
+            width: 100vw;
+            height: 100vh;
+            pointer-events: none;
+            z-index: -1;
+        }
+
+     
+
+        .pulsing-sun {
+            position: absolute;
+            left: -300px;
+            bottom: -300px;
+            width: 800px;
+            height: 800px;
+            background: radial-gradient(circle,
+                    rgba(255, 143, 0, 0.3) 0%,
+                    rgba(255, 45, 0, 0.1) 100%);
+            border-radius: 50%;
+            animation: sunPulse 20s ease infinite;
+        }
+
+        @keyframes moonRotate {
+            from {
+                transform: rotate(0deg);
+            }
+
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+        @keyframes sunPulse {
+
+            0%,
+            100% {
+                transform: scale(0.8);
+                opacity: 0.3;
+            }
+
+            50% {
+                transform: scale(1.2);
+                opacity: 0.5;
+            }
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: var(--space-black);
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: var(--neon-blue);
+            border-radius: 4px;
+        }
+
+        /* Header Styles */
+        .galaxy-header {
+            background: rgba(11, 11, 45, 0.95);
+            backdrop-filter: blur(15px);
+            border-bottom: 1px solid var(--neon-blue);
+        }
+
+        .galaxy-search {
+            background: rgba(0, 243, 255, 0.1) !important;
+            border: 1px solid var(--neon-blue) !important;
+            color: var(--neon-blue) !important;
+        }
+
+        /* Sidebar Styles */
+        .cosmic-sidebar {
+            width: 240px;
+            background: rgba(11, 11, 45, 0.9);
+            backdrop-filter: blur(10px);
+            border-right: 1px solid var(--neon-blue);
+        }
+
+        .nav-link {
+            position: relative;
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+
+        .song-card {
+            background: rgba(11, 11, 45, 0.8);
+            border-radius: 12px;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .song-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(0, 243, 255, 0.3);
+        }
+
+        .song-card img {
+            aspect-ratio: 1/1;
+            object-fit: cover;
+            border: 2px solid rgba(0, 243, 255, 0.2);
+        }
+
+        .nav-link::before {
+            content: '';
+            position: absolute;
+            left: -100%;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg,
+                    transparent 0%,
+                    rgba(0, 243, 255, 0.2) 50%,
+                    transparent 100%);
+            transition: left 0.5s;
+        }
+
+        .nav-link:hover::before {
+            left: 100%;
+        }
+
+        /* Song Cards */
+        .song-card {
+            background: rgba(0, 4, 40, 0.5);
+            border: 1px solid rgba(0, 243, 255, 0.2);
+            transition: all 0.3s ease;
+            cursor: pointer;
+            overflow: hidden;
+        }
+
+        .song-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 0 30px rgba(0, 243, 255, 0.2);
+        }
+
+        .song-card::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 50%;
+            height: 100%;
+            background: linear-gradient(90deg,
+                    transparent,
+                    rgba(255, 255, 255, 0.1),
+                    transparent);
+
+        }
+
+        @keyframes cardGlow {
+            0% {
+                left: -100%;
+            }
+
+            100% {
+                left: 200%;
+            }
+        }
+
+        /* Custom Range Sliders */
+        .galaxy-range::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            width: 16px;
+            height: 16px;
+            background: var(--neon-blue);
+            border-radius: 50%;
+            cursor: pointer;
+            box-shadow: 0 0 10px var(--neon-blue);
+        }
+
+        .galaxy-range::-moz-range-thumb {
+            width: 16px;
+            height: 16px;
+            background: var(--neon-blue);
+            border-radius: 50%;
+            cursor: pointer;
+        }
+
+        /* Player Controls */
+        .galaxy-player {
+            background: rgba(11, 11, 45, 0.95);
+            backdrop-filter: blur(15px);
+            border-top: 1px solid var(--neon-blue);
+            box-shadow: 0 -10px 30px rgba(0, 243, 255, 0.1);
+
+        }
+
+        .play-btn:hover {
+            background: var(--neon-blue);
+            box-shadow: 0 0 20px var(--neon-blue);
+        }
+
+        body {
+
+            color: #fff;
+            font-family: 'Segoe UI', sans-serif;
+        }
+
+        .galaxy-player {
+
+            backdrop-filter: blur(10px);
+            border-top: 1px solid #0ff;
+        }
+
+        .play-btn {
+            background-color: #0ff;
+            color: #e4bc0c;
+            width: 50px;
+            height: 50px;
+            font-size: 25px;
+            border: none;
+        }
+
+        .galaxy-range {
+            appearance: none;
+            height: 4px;
+            background: #0ff;
+            border-radius: 5px;
+            outline: none;
+        }
+
+        .galaxy-range::-webkit-slider-thumb {
+            appearance: none;
+            width: 12px;
+            height: 12px;
+            background: #fff;
+            border-radius: 50%;
+            cursor: pointer;
+        }
+
+        .galaxy-range::-moz-range-thumb {
+            width: 12px;
+            height: 12px;
+            background: #fff;
+            border-radius: 50%;
+            cursor: pointer;
+        }
+
+        .volume-popup {
+            position: absolute;
+            bottom: 120%;
+            left: 80%;
+            transform: translateX(-50%) scale(0);
+            background: #111;
+            border: 2px solid cyan;
+            border-radius: 12px;
+            opacity: 0;
+            pointer-events: none;
+            transition: all 0.3s ease-in-out;
+            z-index: 999;
+        }
+
+        .justify-content-between {
+            justify-content: initial !important;
+        }
+
+
+        #volume-container:hover .volume-popup,
+        #volume-container.show .volume-popup {
+            transform: translateX(-50%) scale(1);
+            opacity: 1;
+            pointer-events: auto;
+            margin-left: 110px;
+            margin-bottom: -50px;
+
+
+        }
+
+        div#volume-container {
+            margin-top: -70px;
+            margin-left: 100%;
+            width: 50px;
+        }
+
+        #volume-slider {
+            width: 150px;
+        }
+
+        /* index.html के स्टाइल सेक्शन में */
+        .search-results {
+            transition: all 0.3s ease;
+        }
+
+        .search-result-item {
+            background: rgba(0, 4, 40, 0.7);
+            border: 1px solid rgba(0, 243, 255, 0.3);
+            border-radius: 8px;
+            padding: 15px;
+            margin-bottom: 10px;
+        }
+
+        /* index.html के style section में ये एड करें */
+        .search-result-item {
+            animation: slideIn 0.3s ease;
+            margin-bottom: 15px;
+        }
+
+        @keyframes slideIn {
+            from {
+                transform: translateY(20px);
+                opacity: 0;
+            }
+
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        .search-results h4 {
+            margin-top: 40px;
+            border-bottom: 1px solid cyan;
+            padding-bottom: 10px;
+        }
+
+
+        .play-btn {
+            transition: all 0.2s ease;
+            border: 1px solid var(--neon-blue) !important;
+        }
+
+        .play-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 0 15px var(--neon-blue);
+        }
+
+        .search-result-item {
+            background: rgba(0, 4, 40, 0.9);
+            border: 1px solid rgba(0, 243, 255, 0.4);
+            border-radius: 12px;
+            padding: 15px;
+            transition: all 0.3s ease;
+        }
+
+        .search-result-item:hover {
+            background: rgba(0, 243, 255, 0.1);
+            transform: scale(1.02);
+            box-shadow: 0 0 10px cyan;
+        }
+
+        .suggestion-box .list-group-item {
+            background: rgba(11, 11, 45, 0.95);
+            border: none;
+            padding: 10px 15px;
+        }
+
+        .suggestion-box .list-group-item:hover {
+            background: rgba(0, 243, 255, 0.2);
+        }
+
+        .column-gap-xxl-3 {
+            column-gap: 1.5rem;
+        }
+
+        h3.section-title.mb-4 {
+            margin-top: 150px;
+        }
+
+        #galaxy-player {
+            transition: transform 0.4s ease, opacity 0.4s ease;
+        }
+
+        #galaxy-player.hide {
+            transform: translateY(100%);
+            opacity: 0;
+        }
+
+        .music-section {
+            margin-bottom: -60px;
+        }
+
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+
+        .section-title {
+            font-size: 1.5rem;
+            color: white;
+            margin-top: 100px;
+        }
+
+        .section-controls button {
+            background: transparent;
+            border: 1px solid cyan;
+            color: cyan;
+            font-size: 18px;
+            border-radius: 50%;
+            width: 36px;
+            height: 36px;
+            margin-left: 10px;
+            margin-top: 100px;
+        }
+
+        .section-controls button:hover {
+            background: cyan;
+            color: black;
+        }
+
+        .song-grid {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            grid-template-rows: repeat(2, auto);
+            gap: 20px;
+        }
+        .login-modal {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%) scale(0);
+  background: rgba(11, 11, 45, 0.95);
+  border: 2px solid cyan;
+  border-radius: 15px;
+  padding: 2rem;
+  z-index: 9999;
+  transition: transform 0.3s ease;
+  box-shadow: 0 0 20px rgba(0, 243, 255, 0.7);
+  width: 320px;
+  color: white;
+}
+
+.login-modal.active {
+  transform: translate(-50%, -50%) scale(1);
+}
+
+.login-modal input {
+  width: 100%;
+  padding: 10px;
+  margin: 10px 0;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid cyan;
+  border-radius: 5px;
+  color: white;
+}
+
+.login-modal button {
+  margin-top: 10px;
+  padding: 10px;
+  width: 100%;
+  background: cyan;
+  color: black;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+.close-btn {
+  background: transparent;
+  border: 1px solid red;
+  color: red;
+  margin-top: 10px;
+}
+/* Twinkle animation for display name */
+.twinkle-name {
+  font-weight: bold;
+  position: relative;
+  color: cyan;
+  animation: glow 2s infinite ease-in-out;
+}
+
+@keyframes glow {
+  0%, 100% {
+    text-shadow: 0 0 5px cyan, 0 0 10px cyan, 0 0 15px cyan;
+  }
+  50% {
+    text-shadow: 0 0 10px #0ff, 0 0 20px #0ff, 0 0 30px #0ff;
+  }
+}
+
+.dropdown-menu-dark {
+  background-color: rgba(0, 10, 30, 0.95);
+  backdrop-filter: blur(10px);
+  border: 1px solid cyan;
+  animation: dropdownFade 0.3s ease-in-out;
+}
+
+@keyframes dropdownFade {
+  from {
+    opacity: 0;
+    transform: translateY(-5px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+.left-moon {
+  position: fixed;
+  top: 100px;
+  left: 80%;
+  width: 374px;
+  height: 666px;
+  background-image: url("{% static 'img/img1.png' %}");
+  background-size: 450px;
+  background-position: -50px;
+  border-radius: 70% ; /* half of 375 / half of 666 */
+  filter: brightness(0.7) contrast(1.1);
+  z-index: 3;
+  opacity: 0.2;
+  animation: moonPulse 4s ease-in-out infinite;
+  box-shadow:
+    inset -10px -10px 30px rgba(0, 0, 0, 0.4),
+    0 0 40px rgba(255, 255, 255, 0.3);
+}
+
+@keyframes moonPulse {
+  0%, 100% {
+    transform: scale(1);
+    box-shadow:
+      inset -10px -10px 30px rgba(0, 0, 0, 0.4),
+      0 0 30px rgba(255, 255, 255, 0.3);
+  }
+  50% {
+    transform: scale(1.1);
+    box-shadow:
+      inset -12px -12px 40px rgba(0, 0, 0, 0.6),
+      0 0 60px rgba(255, 255, 255, 0.5);
+  }
+}
+
+.modal-content {
+  background: radial-gradient(circle at center, #0f0f2d, #000);
+  box-shadow: 0 0 20px cyan;
+}
+.modal.fade.show {
+  display: flex !important;
+  align-items: center;
+  justify-content: center;
+}
+.nav-link.text-info {
+  background-color: rgba(0, 243, 255, 0.1);
+  border-radius: 10px;
+  transition: background 0.3s, transform 0.3s;
+}
+
+.nav-link.text-info:hover {
+  background-color: rgba(0, 243, 255, 0.2);
+  transform: scale(1.05);
+}
+
+
+
+
+
+    </style>
+</head>
+
+<body>
+    <!-- Cosmic Background -->
+    <div class="cosmic-layer">
+        <div class="left-moon"></div>
+
+        
+        
+        <div class="pulsing-sun"></div>
+    </div>
+
+    <!-- Header -->
+    <header class="galaxy-header navbar navbar-dark fixed-top">
+        <div class="container-fluid">
+            <a class="navbar-brand d-flex align-items-center gap-2">
+                <img src="{% static 'img/headphone.gif' %} " alt="" width="30" height="30" fill="currentColor" class="bi bi-stars>
+                    viewBox="0 0 16 16">
+                    <path
+                        d="M7.657 6.247c.11-.33.576-.33.686 0l.645 1.937a2.89 2.89 0 0 0 1.829 1.828l1.936.645c.33.11.33.576 0 .686l-1.937.645a2.89 2.89 0 0 0-1.828 1.829l-.645 1.936a.361.361 0 0 1-.686 0l-.645-1.937a2.89 2.89 0 0 0-1.828-1.828l-1.937-.645a.361.361 0 0 1 0-.686l1.937-.645a2.89 2.89 0 0 0 1.828-1.828zM3.794 1.148a.217.217 0 0 1 .412 0l.387 1.162c.173.518.579.924 1.097 1.097l1.162.387a.217.217 0 0 1 0 .412l-1.162.387A1.734 1.734 0 0 0 4.593 5.69l-.387 1.162a.217.217 0 0 1-.412 0L3.407 5.69A1.734 1.734 0 0 0 2.31 4.593l-1.162-.387a.217.217 0 0 1 0-.412l1.162-.387A1.734 1.734 0 0 0 3.407 2.31zM10.863.099a.145.145 0 0 1 .274 0l.258.774c.115.346.386.617.732.732l.774.258a.145.145 0 0 1 0 .274l-.774.258a1.156 1.156 0 0 0-.732.732l-.258.774a.145.145 0 0 1-.274 0l-.258-.774a1.156 1.156 0 0 0-.732-.732L9.1 2.137a.145.145 0 0 1 0-.274l.774-.258c.346-.115.617-.386.732-.732z" />
+                </svg>
+             SunGeeT
+            </a>
+            <form class="d-flex gap-3 galaxy-search-form">
+
+                <input type="search" class="form-control galaxy-search" placeholder="Search across galaxies..."
+                    oninput="handleSuggestions(this.value)">
+
+                <button class="btn btn-outline-info">🔭</button>
+            </form>
+        </div>
+    </header>
+
+
+    <div class="container-fluid">
+    
+        <div class="row" style="height: calc(100vh - 1px); overflow: hidden;">
+
+            <!-- Sidebar (Already fixed, no scroll needed) -->
+            <nav class="cosmic-sidebar vh-100 fixed-start pt-5 px-3">
+                <ul class="nav flex-column gap-2">
+                    <li class="nav-item">
+                        <a class="nav-link text-white d-flex align-items-center gap-3 py-3">
+                            <i class="bi bi-house-door"></i>
+                            Home Station
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link text-white d-flex align-items-center gap-3 py-3">
+                            <i class="bi bi-compass"></i>
+                            Explore Galaxy
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link text-info py-3" href="/support" style="font-weight:bold;">
+                            🚀 Support SunGeeT
+                          </a>
+                          
+                      </li>
+                      
+                  
+                    {% if user.is_authenticated %}
+                    <li class="nav-item dropdown">
+                      <a class="nav-link text-white d-flex align-items-center gap-2 py-3 dropdown-toggle twinkle-name" href="#" id="userDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                        ✨ <span class="twinkle-text">{{ user.display_name }}</span>
+                      </a>
+                      <ul class="dropdown-menu dropdown-menu-dark bg-dark border border-info">
+                        <li><a class="dropdown-item text-info" href="/logout">🚪 Logout</a></li>
+                      </ul>
+                    </li>
+                   
+<li class="nav-item">
+  <a class="nav-link text-white d-flex align-items-center gap-3 py-3" href="#" onclick="showMyUniverse()">
+    <i class="bi bi-music-note-list"></i>
+    My Universe
+  </a>
+</li>
+
+  
+
+                  {% else %}
+                    <li class="nav-item">
+                      <a class="nav-link text-white py-3" href="/login">🌌 Login</a>
+                    </li>
+                  {% endif %}
+                  
+
+
+    
+
+
+
+
+                    
+                </ul>
+                
+            </nav>
+
+            <!-- Make song section scrollable only -->
+            <main class="col ms-240 pt-80 px-4 overflow-auto" style="height: 100%; scroll-behavior: smooth;"
+                id="scrollable-content">
+                <div id="main-content" class="row"></div>
+
+                <section id="my-universe-section" style="display: none;">
+                    <h3 class="section-title mt-5">🚀 My Universe</h3>
+                    <div id="user-playlists" class="d-flex gap-3 flex-wrap"></div>
+                  
+                </div>
+                <div id="playlistModal" class="modal fade" tabindex="-1">
+                    <div class="modal-dialog modal-dialog-centered">
+                      <div class="modal-content bg-dark text-light p-4 border border-info">
+                        <h5 class="mb-3">💫 Add to Playlist</h5>
+                        <div id="playlist-list" class="mb-3"></div>
+                  
+                        <input type="text" id="newPlaylistName" class="form-control mb-2" placeholder="➕ New playlist name">
+                        <button class="btn btn-outline-info w-100 mb-2" onclick="createNewPlaylist()">Create Playlist</button>
+                        <button class="btn btn-info w-100" onclick="addToSelectedPlaylist()">Add to Playlist</button>
+                      </div>
+                    </div>
+                  </div>
+                </section>
+            </main>
+
+        </div>
+    </div>
+
+
+
+
+
+    
+    <div id="searchModal" class="modal fade" tabindex="-1">
+        <div class="modal-dialog modal-xl modal-dialog-centered modal-dialog-scrollable">
+            <div class="modal-content bg-dark text-light p-4">
+                <div class="modal-header border-0">
+                    <h5 class="modal-title">Search Results</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <div id="searchModalBody" class="row g-4"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    
+    <div class="row row-cols-2 row-cols-md-3 row-cols-lg-4 row-cols-xl-5 g-4">
+        <div id="results" class="row row-cols-2 row-cols-md-3 row-cols-lg-4 row-cols-xl-5 g-4"></div>
+
+        <!-- ... -->
+
+
+        <div class="col">
+            <div class="song-card position-relative p-3">
+                <img src="https://placehold.co/200x200" class="img-fluid rounded-3 mb-3" alt="Album Art">
+
+                <h5 class="text-truncate">Interstellar Beats</h5>
+                <small class="text-info">Cosmic DJs</small>
+
+            </div>
+        </div>
+        <!-- Add 11 more song cards -->
+    </div>
+    </main>
+    </div>
+    </div>
+    <button id="toggle-player-btn" class="btn btn-sm btn-outline-info position-fixed end-0 mb-2 me-3"
+        style="bottom: 80px; z-index: 1050; ">⬇</button>
+
+
+    <div class="galaxy-player fixed-bottom py-3" id="galaxy-player" style="display: none;">
+
+        <div class="container-fluid px-4">
+            <div class="row align-items-center justify-content-between">
+                <!-- Song Info + Like/Dislike -->
+                <div class="col-md-4 d-flex align-items-center gap-3 mb-2 mb-md-0">
+                    <img src="https://placehold.co/60x60" alt="Image 60" class="img-fluid" style="width: 120px; ">
+
+                    <div>
+                        <h6 class="mb-0">Black Hole Symphony</h6>
+                        <div class="d-flex align-items-center gap-2">
+                            <small class="text-info player-artist">Space Orchestra</small>
+
+                            <button class="btn btn-sm btn-outline-light rounded-circle px-2 py-1">❤️</button>
+                            <button class="btn btn-sm btn-outline-light rounded-circle px-2 py-1">👎</button>
+
+
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Playback Controls -->
+                <audio id="audio-player" hidden></audio>
+                <div class="col-md-4 text-center d-flex flex-column align-items-center">
+                    <div class="d-flex justify-content-center gap-2 mb-2">
+                        <button class="btn btn-sm btn-outline-info" id="shuffle-btn">🔀</button>
+                        <button class="btn btn-link text-info fs-5">⏮</button>
+                        <button class="play-btn rounded-circle d-flex align-items-center justify-content-center">
+                            ▶
+                        </button>
+                        <button class="btn btn-link text-info fs-5">⏭</button>
+                        <button class="btn btn-sm btn-outline-info" id="repeat-btn">🔁</button>
+                    </div>
+                    <!-- Update the time display elements -->
+                    <div class="d-flex align-items-center gap-2 w-100">
+                        <small id="current-time">0:00</small>
+                        <input type="range" class="galaxy-range w-100" value="0" id="progress-bar">
+                        <small id="duration">0:00</small>
+                    </div>
+
+                    <!-- Volume Popover -->
+                    <div id="volume-container" class="position-relative d-inline-block">
+                        <button id="volume-btn" class="btn btn-outline-info">🔊</button>
+                        <div id="volume-popup" class="volume-popup p-2 rounded shadow">
+                            <input type="range" id="volume-slider" class="galaxy-range" value="80" />
+                        </div>
+                    </div>
+
+                </div>
+    
+           
+        
+            <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+           
+            <script>
+                   // ------------------- -------------------
+   let audioPlayer = document.getElementById('audio-player');
+   let currentTrack = null;
+   let selectedSongId = null;
+   let isPlaying = false;
+   let isShuffled = false;
+   let isRepeating = false;
+   let homeFeedData = [];
+   let searchResults = [];
+
+   // ------------------- initlize -------------------
+   document.addEventListener("DOMContentLoaded", () => {
+       initPlayerControls();
+       loadHomeFeed();
+       initEventListeners();
+   });
+
+   // ------------------- invent -------------------
+   function initEventListeners() {
+       // सर्च फॉर्म
+       document.querySelector('.galaxy-search-form').addEventListener('submit', handleSearch);
+
+       // प्लेयर कंट्रोल्स
+       document.querySelector('.play-btn').addEventListener('click', togglePlayPause);
+       document.getElementById('shuffle-btn').addEventListener('click', toggleShuffle);
+       document.getElementById('repeat-btn').addEventListener('click', toggleRepeat);
+       document.getElementById('volume-slider').addEventListener('input', handleVolumeChange);
+       document.getElementById('progress-bar').addEventListener('input', handleSeek);
+
+       // ऑडियो इवेंट्स
+       audioPlayer.addEventListener('timeupdate', updateProgress);
+       audioPlayer.addEventListener('ended', handleTrackEnd);
+   }
+
+   // -------------------  -------------------
+   async function playTrack(trackId) {
+       try {
+        const streamUrl = `http://127.0.0.1:8001/stream/${trackId}`;
+
+           let song = homeFeedData.find(s => s.id === trackId);
+           if (!song) {
+               // Check in search results
+               song = searchResults.find(s => s.id === trackId);
+               if (song) homeFeedData.push(song); // Add to main list for shuffle/next support
+           }
+           if (!song) return;
+
+           currentTrack = song;
+           audioPlayer.src = streamUrl;
+           document.getElementById('galaxy-player').style.display = 'block';
+
+           audioPlayer.play();
+           isPlaying = true;
+
+           updatePlayerUI();
+           updatePlayerState();
+           await renderSuggestions(currentTrack);
+
+       } catch (err) {
+           showError("Error playing track.");
+           console.error(err);
+       }
+   }
+
+
+   function togglePlayPause() {
+       if (!currentTrack) return;
+
+       isPlaying ? audioPlayer.pause() : audioPlayer.play();
+       isPlaying = !isPlaying;
+       updatePlayerState();
+   }
+
+   function updateProgress() {
+       const progressBar = document.getElementById('progress-bar');
+       const currentTime = document.getElementById('current-time');
+       const duration = document.getElementById('duration');
+
+       progressBar.value = (audioPlayer.currentTime / audioPlayer.duration) * 100;
+       currentTime.textContent = formatTime(audioPlayer.currentTime);
+       duration.textContent = formatTime(audioPlayer.duration);
+   }
+
+   function handleSeek(e) {
+       audioPlayer.currentTime = (e.target.value / 100) * audioPlayer.duration;
+   }
+
+   // ------------------- -------------------
+   function formatTime(seconds) {
+       const mins = Math.floor(seconds / 60).toString().padStart(2, '0');
+       const secs = Math.floor(seconds % 60).toString().padStart(2, '0');
+       return `${mins}:${secs}`;
+   }
+
+   function updatePlayerState() {
+       const playBtn = document.querySelector('.play-btn');
+       playBtn.innerHTML = isPlaying ? '⏸' : '▶';
+       playBtn.style.backgroundColor = isPlaying ? '#00f3ff' : 'transparent';
+   }
+
+   function updatePlayerUI() {
+       if (!currentTrack) return;
+
+       document.querySelector('.galaxy-player h6').textContent = currentTrack.name;
+       document.querySelector('.galaxy-player .player-artist').textContent = currentTrack.uploader;
+       document.querySelector('.galaxy-player img').src = currentTrack.thumbnail;
+   }
+
+   function handleVolumeChange(e) {
+       audioPlayer.volume = e.target.value / 100;
+       localStorage.setItem('volume', e.target.value);
+   }
+
+   function toggleShuffle() {
+       isShuffled = !isShuffled;
+       document.getElementById('shuffle-btn').style.color = isShuffled ? '#00f3ff' : 'white';
+       if (isShuffled) homeFeedData = [...homeFeedData].sort(() => Math.random() - 0.5);
+   }
+
+   function toggleRepeat() {
+       isRepeating = !isRepeating;
+       audioPlayer.loop = isRepeating;
+       document.getElementById('repeat-btn').style.color = isRepeating ? '#00f3ff' : 'white';
+   }
+
+   function handleTrackEnd() {
+       if (isRepeating) {
+           audioPlayer.play();
+       } else {
+           const currentIndex = homeFeedData.findIndex(t => t.id === currentTrack.id);
+           const nextTrack = homeFeedData[(currentIndex + 1) % homeFeedData.length];
+           if (nextTrack) playTrack(nextTrack.id);
+       }
+   }
+
+   // ------------------- -------------------
+   async function handleSearch(e) {
+    e.preventDefault();
+    const query = document.querySelector('.galaxy-search').value.trim();
+    if (!query) return;
+
+    try {
+        const response = await fetch(`http://127.0.0.1:8001/search?query=${encodeURIComponent(query)}`);
+        const data = await response.json();
+        renderSearchResults(data);
+        searchResults = data;
+    } catch (error) {
+        showError('Search failed. Please check your connection.');
+    }
+}
+
+
+
+   function createSearchResultItem(song) {
+       return `
+<div class="col-md-4 col-lg-3">
+<div class="song-card p-3 text-center" onclick="playTrack('${song.id}')">
+   <img src="${song.thumbnail}" class="img-fluid rounded-3 mb-2" alt="${song.name}">
+   <h6 class="text-light text-truncate">${song.name}</h6>
+   <small class="text-info">${song.uploader}</small>
+</div>
+</div>
+`;
+   }
+   function renderSearchResults(results) {
+       const modalBody = document.getElementById('searchModalBody');
+       modalBody.innerHTML = results.map(createSearchResultItem).join('');
+
+       const modal = new bootstrap.Modal(document.getElementById('searchModal'));
+       modal.show();
+   }
+
+
+
+   // ------------------- -------------------
+   async function loadHomeFeed() {
+    try {
+        const res = await fetch("http://127.0.0.1:8001/homefeed");
+        const data = await res.json();
+        homeFeedData = [...data.trending, ...data.new_releases, ...data.uk_song,
+         ...data.global_song, ...data.english_song, ...data.pop_song];
+        renderHomeFeed(data);
+    } catch (err) {
+        showError('Failed to load home feed.');
+    }
+}
+
+
+   function renderHomeFeed(data) {
+       const container = document.getElementById("main-content");
+       container.innerHTML = `
+${createSection('🔥 Trending Now', data.trending)}
+${createSection('🎵 New Releases', data.new_releases)}
+${createSection('🎵 Uttarkhand Pahadi', data.uk_song)}
+${createSection('🎵 Global Music', data.global_song)}
+${createSection('🎵 English Song', data.english_song)}
+${createSection('🎵 Pop Punjabi song', data.pop_song)}
+`;
+   }
+   
+
+
+function showSongs(containerId, songs, title) {
+  const container = document.getElementById(containerId);
+  if (!container) return;
+
+  songs.forEach(song => {
+    const card = document.createElement("div");
+    card.className = "song-card";
+    card.innerHTML = `
+      <img src="${song.thumbnail}" alt="${song.name}" style="width: 100px; border-radius: 10px;">
+      <div class="song-info">
+        <p><strong>${song.name}</strong></p>
+        <p>${song.uploader}</p>
+        <button onclick="playSong('${song.id}')">Play</button>
+      </div>
+    `;
+    container.appendChild(card);
+  });
+}
+
+function playSong(videoId) {
+  const audio = new Audio(`http://127.0.0.1:8001/stream/${videoId}`);
+  audio.play();
+}
+
+window.onload = loadHomeFeed;
+
+
+
+   function createSection(title, items) {
+       const sectionId = title.replace(/[^a-zA-Z]/g, '');
+       sectionPages[sectionId] = 0;
+       sectionItems[sectionId] = items;
+
+       return `
+<div class="music-section" id="${sectionId}-section">
+<div class="section-header">
+<h3 class="section-title">${title}</h3>
+<div class="section-controls">
+<button onclick="changePage('${sectionId}', -1)">⬅</button>
+<button onclick="changePage('${sectionId}', 1)">➡</button>
+</div>
+</div>
+<div class="song-grid" id="${sectionId}-grid">
+${renderPageItems(items, 0)}
+</div>
+</div>
+`;
+   }
+
+
+
+   // ------------------- -------------------
+   function showError(message) {
+       const errorDiv = document.createElement('div');
+       errorDiv.className = 'alert alert-danger position-fixed top-0 end-0 m-3';
+       errorDiv.textContent = message;
+       document.body.appendChild(errorDiv);
+
+       setTimeout(() => errorDiv.remove(), 5000);
+   }// ------------------- -------------------
+   function initPlayerControls() {
+       const playBtn = document.querySelector('.play-btn');
+       const volumeSlider = document.getElementById('volume-slider');
+       const progressBar = document.getElementById('progress-bar');
+
+       
+       if (!playBtn || !volumeSlider || !progressBar) {
+           console.error("Player controls elements missing!");
+           return;
+       }
+
+      
+       playBtn.addEventListener('click', togglePlayPause);
+       volumeSlider.addEventListener('input', handleVolumeChange);
+       progressBar.addEventListener('input', handleSeek);
+   }
+
+   // -------------------  -------------------
+   document.addEventListener("DOMContentLoaded", () => {
+       initPlayerControls(); // 
+       loadHomeFeed();
+   });
+   const savedVolume = localStorage.getItem('volume');
+   if (savedVolume) {
+       audioPlayer.volume = savedVolume / 100;
+       document.getElementById('volume-slider').value = savedVolume;
+   }
+   audioPlayer.addEventListener('play', () => {
+       isPlaying = true;
+       updatePlayerState();
+   });
+   audioPlayer.addEventListener('pause', () => {
+       isPlaying = false;
+       updatePlayerState();
+   });
+   function playNext() {
+       if (!currentTrack) return;
+       const currentIndex = homeFeedData.findIndex(t => t.id === currentTrack.id);
+       const nextIndex = (currentIndex + 1) % homeFeedData.length;
+       playTrack(homeFeedData[nextIndex].id);
+   }
+
+   function playPrevious() {
+       if (!currentTrack) return;
+       const currentIndex = homeFeedData.findIndex(t => t.id === currentTrack.id);
+       const prevIndex = (currentIndex - 1 + homeFeedData.length) % homeFeedData.length;
+       playTrack(homeFeedData[prevIndex].id);
+   }
+   let suggestionBox;
+
+   function handleSuggestions(query) {
+       if (query.length < 2) {
+           removeSuggestions();
+           return;
+       }
+
+       fetch(`/search?query=${encodeURIComponent(query)}`)
+           .then(res => res.json())
+           .then(data => {
+               showSuggestions(data.slice(0, 3));
+           });
+   }
+
+   async function renderSuggestions(current) {
+    const suggestionContainer = document.getElementById('suggested-songs');
+    suggestionContainer.innerHTML = '';
+
+    const res = await fetch(`http://127.0.0.1:8001/search?query=${encodeURIComponent(current.uploader)}`);
+    const data = await res.json();
+
+    const suggestions = data.filter(item => item.id !== current.id).slice(0, 4);
+    suggestionContainer.innerHTML = `
+        <h6 class="text-light mt-3 mb-2">🎧 More from ${current.uploader}</h6>
+        <div class="d-flex gap-3 flex-wrap">
+            ${suggestions.map(s => `
+                <div class="song-card p-2" style="width: 120px;" onclick="playTrack('${s.id}')">
+                    <img src="${s.thumbnail}" class="img-fluid rounded mb-1">
+                    <small class="text-truncate d-block">${s.name}</small>
+                </div>
+            `).join('')}
+        </div>
+    `;
+}
+
+   const player = document.getElementById('galaxy-player');
+   const toggleBtn = document.getElementById('toggle-player-btn');
+
+   toggleBtn.addEventListener('click', () => {
+       player.classList.toggle('hide');
+
+       // Icon change
+       if (player.classList.contains('hide')) {
+           toggleBtn.innerHTML = '⬆'; // Show Player
+       } else {
+           toggleBtn.innerHTML = '⬇'; // Hide Player
+       }
+   });
+
+
+   function renderPageItems(items, page) {
+       const start = page * 10;
+       const currentItems = items.slice(start, start + 10);
+
+       return currentItems.map(item => `
+<div class="song-card p-2" onclick="playTrack('${item.id}')">
+<img src="${item.thumbnail}" class="img-fluid rounded-3 mb-2" alt="${item.name}">
+<h6 class="text-truncate">${item.name}</h6>
+<small class="text-info">${item.uploader}</small>
+</div>
+`).join('');
+   }
+
+   function changePage(sectionId, direction) {
+       if (!sectionPages[sectionId]) sectionPages[sectionId] = 0;
+
+       const section = document.getElementById(`${sectionId}-section`);
+       const grid = document.getElementById(`${sectionId}-grid`);
+
+       // find full item list from homeFeedData
+       const allData = [...homeFeedData, ...searchResults];
+       const sectionData = {
+           trending: 'Trending Now',
+           new_releases: 'New Releases',
+           uk_song: 'uttrakhand Padhai',
+           global_song: 'Global Music',
+           english_song: 'English Song',
+           pop_song: 'Pop Punjabi song'
+       };
+
+       const label = Object.keys(sectionData).find(key => sectionId.includes(key)) || '';
+       const items = homeFeedData.filter(x => true); // fallback
+
+       let sectionItems = [];
+       if (label) {
+           sectionItems = homeFeedData.filter(d => sectionData[label] && d.section === label);
+       }
+
+       const page = Math.max(0, sectionPages[sectionId] + direction);
+       const maxPage = Math.floor(sectionItems.length / 10);
+
+       if (page <= maxPage) {
+           sectionPages[sectionId] = page;
+           grid.innerHTML = renderPageItems(sectionItems, page);
+       }
+   }
+   const sectionPages = {};
+   const sectionItems = {};
+
+   function renderPageItems(items, page) {
+       const start = page * 10;
+       const currentItems = items.slice(start, start + 10);
+
+       return currentItems.map(item => `
+<div class="song-card p-2" onclick="playTrack('${item.id}')">
+<img src="${item.thumbnail}" class="img-fluid rounded-3 mb-2" alt="${item.name}">
+<h6 class="text-truncate">${item.name}</h6>
+<small class="text-info">${item.uploader}</small>
+</div>
+`).join('');
+   }
+
+   function changePage(sectionId, direction) {
+       const items = sectionItems[sectionId];
+       const currentPage = sectionPages[sectionId];
+       const totalPages = Math.ceil(items.length / 10);
+
+       let newPage = currentPage + direction;
+       if (newPage < 0) newPage = 0;
+       if (newPage >= totalPages) newPage = totalPages - 1;
+
+       sectionPages[sectionId] = newPage;
+
+       const grid = document.getElementById(`${sectionId}-grid`);
+       grid.innerHTML = renderPageItems(items, newPage);
+   }
+   fetch("http://127.0.0.1:8001/homefeed")
+   .then(res => res.json())
+   .then(data => {
+     console.log(data);
+     // display songs here
+   });
+   
+   
+
+   document.querySelectorAll(".btn-outline-light").forEach((btn) => {
+  btn.addEventListener("click", () => {
+    if (!currentTrack) return alert("No song selected!");
+    fetchUserPlaylists();
+    const modal = new bootstrap.Modal(document.getElementById('playlistModal'));
+    modal.show();
+  });
+});
+
+let userPlaylists = [];
+
+function fetchUserPlaylists() {
+  // TODO: API se laana h future me
+  userPlaylists = JSON.parse(localStorage.getItem("playlists") || "[]");
+  renderPlaylists();
+}
+
+function renderPlaylists() {
+  const container = document.getElementById("playlist-list");
+  container.innerHTML = userPlaylists.map((pl, i) => `
+    <div class="form-check">
+      <input class="form-check-input" type="radio" name="playlist" value="${pl.name}" id="pl-${i}">
+      <label class="form-check-label" for="pl-${i}">${pl.name}</label>
+    </div>
+  `).join('');
+}
+
+function createNewPlaylist() {
+  const name = document.getElementById("newPlaylistName").value.trim();
+  if (!name) return;
+  userPlaylists.push({ name, songs: [] });
+  localStorage.setItem("playlists", JSON.stringify(userPlaylists));
+  renderPlaylists();
+  document.getElementById("newPlaylistName").value = "";
+}
+
+function addToSelectedPlaylist() {
+  const selected = document.querySelector('input[name="playlist"]:checked');
+  if (!selected || !currentTrack) return;
+
+  let playlists = JSON.parse(localStorage.getItem("playlists") || "[]");
+  let playlist = playlists.find(p => p.name === selected.value);
+  if (!playlist) return;
+
+  const song = {
+    youtube_id: currentTrack.id,
+    name: currentTrack.name,
+    uploader: currentTrack.uploader || "Unknown",
+    thumbnail: currentTrack.thumbnail || `https://img.youtube.com/vi/${currentTrack.id}/0.jpg`
+  };
+
+  // prevent duplicates
+  playlist.songs = playlist.songs || [];
+  const alreadyExists = playlist.songs.some(s => s.youtube_id === song.youtube_id);
+  if (!alreadyExists) {
+    playlist.songs.push(song);
+    localStorage.setItem("playlists", JSON.stringify(playlists));
+    alert(`✅ \"${song.name}\" added to \"${playlist.name}\"`);
+    bootstrap.Modal.getInstance(document.getElementById('playlistModal')).hide();
+  } else {
+    alert("⚠️ Already added.");
+  }
+}
+
+function showMyUniverse() {
+  const playlists = JSON.parse(localStorage.getItem("playlists") || "[]");
+
+  let html = `
+    <section class="mt-5">
+      <h2 class="section-title mb-4 text-white">🚀 My Universe</h2>
+  `;
+
+  if (playlists.length === 0) {
+    html += `<p class="text-muted">No playlists created yet.</p>`;
+  } else {
+    playlists.forEach((p) => {
+      html += `
+        <div class="playlist-section mb-5">
+          <h4 class="text-info mb-3">${p.name}</h4>
+          <div class="row row-cols-2 row-cols-md-4 g-4">
+            ${
+              p.songs?.length
+                ? p.songs.map(song => `
+                  <div class="col">
+                    <div class="card bg-dark text-white border border-info h-100">
+                      <img src="${song.thumbnail}" class="card-img-top">
+                      <div class="card-body">
+                        <h6 class="card-title">${song.name}</h6>
+                        <p class="card-text text-secondary">${song.uploader}</p>
+                      </div>
+                    </div>
+                  </div>
+                `).join('')
+                : `<div class="col text-muted">No songs added yet.</div>`
+            }
+          </div>
+        </div>
+      `;
+    });
+  }
+
+  html += `</section>`;
+  document.getElementById("main-content").innerHTML = html;
+}
+
+ 
+</script>
+
+            
+</body>
+
+</html>
